@@ -1,10 +1,10 @@
 { stdenvNoCC, fetchurl }:
 stdenvNoCC.mkDerivation rec {
   pname = "telegraf";
-  version = "1.40.2";
+  version = "1.40.4";
   src = fetchurl {
     url = "https://dl.influxdata.com/telegraf/releases/telegraf-${version}_darwin_arm64.tar.gz";
-    sha256 = "04e559186b50c0844cfb6afc18176e0d5d698525dff16e9a527c466bea7b208e";
+    sha256 = "5ac8973974bcbd3997a8b49d2195d71a4fb312a4a754b6873482b3ad512ff920";
   };
   dontBuild = true;
   dontStrip = true;

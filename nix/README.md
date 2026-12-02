@@ -161,8 +161,10 @@ manual install and let it update itself. Its CLIs (`docker`, `docker compose`,
 
 ## TLS trust stores
 
-`darwin.nix` excludes the Comodo AAA Services and emSign ECC G3 roots to block
-the compromised eMudhra intermediate chains. Nix manages
+`darwin.nix` excludes the Comodo AAA Services root to block the compromised
+eMudhra intermediate chains. Mozilla's bundle already omits the other trust path,
+the emSign ECC G3 root; the Nix build fails if a blocklisted root is no longer in
+the bundle, so drop such entries when updating. Nix manages
 `/etc/ssl/certs/ca-certificates.crt`; macOS's separate `/etc/ssl/cert.pem` and
 runtime-bundled roots require their own verification and updates. Back up the
 macOS file before changing it, and recheck it after OS updates.
@@ -170,34 +172,18 @@ Home Manager sets `SSL_CERT_FILE` to the Nix bundle so OpenSSL clients such as
 mise Python have current replacement trust paths when old roots are removed.
 Open a fresh terminal after activation to load this environment setting.
 
-`home/packages.nix` temporarily pins the CLI curl to the official 8.23.0 source
-archive because the pinned release channel still has vulnerable 8.22.0.
-Remove the override when the release channel includes 8.23.0 or later. This
-updates the user's curl command, not libcurl dependencies in other packages.
 The mise lock records the Node.js 24.22.1 LTS and Go 1.27.3 security updates;
 existing processes must restart and existing Go programs must be rebuilt.
 The Node request stays on the 24 series so a new LTS major does not invalidate
 the shared lockfile during a fresh install.
 
-`darwin.nix` overrides Brotli throughout the package set to the official 1.2.1
-release to fix CVE-2026-111497. It retains the upstream Nix build recipe, patches
-and tests. Dependencies are rebuilt normally; this does not rewrite installed
-binaries. Remove the overlay when the release channel includes a fixed Brotli.
-The rebuild includes libraries and build tools, so it can be substantial.
 The installer-managed Nix/Lix executable (`nix.enable = false`) and application
-bundles have separate dependencies and update paths.
-The flake's `lix` package builds the pinned official Lix release with the same
-fixed Brotli. It does not transfer daemon management to nix-darwin.
-Keep the previous system generation until the new commands and decoder paths
-have been verified. `darwin-rebuild --switch-generation <number>` can reactivate
-a retained generation without rebuilding it.
-
-On macOS 27.2, CoreText shapes the intentionally malformed HarfBust puzzle font
-like DirectWrite. This differs from the HarfBuzz test's expected output even
-with the existing cached package. The overlay changes only that test's shaper
-group so it checks the observed output; it does not change HarfBuzz runtime code
-or disable tests. Remove this adjustment when upstream accounts for the
-CoreText behavior. See [the upstream puzzle discussion](https://github.com/harfbuzz/harfbuzz/issues/5535).
+bundles have dependencies and update paths separate from the system generation.
+The flake's `lix` package builds the pinned official Lix release with the Darwin
+channel's packages. It does not transfer daemon management to nix-darwin.
+Keep the previous system generation until the new commands have been verified.
+`darwin-rebuild --switch-generation <number>` can reactivate a retained
+generation without rebuilding it.
 
 Build and verify the standalone Lix package before upgrading its existing root
 profile. On this Mac, the installer's default profile points to the root profile:
@@ -259,7 +245,7 @@ configuration after activation as well as explicit CA bundles before it.
 
 ## Mac host metrics
 
-`home/macos.nix` installs Telegraf 1.40.2 and macmon 0.10.0 into the user
+`home/macos.nix` installs Telegraf 1.40.4 and macmon 0.10.0 into the user
 profile (`/etc/profiles/per-user/<user>/bin`). Official release archives are
 pinned by SHA-256 in `packages/`. The collector job itself (the LaunchAgent
 `com.yoshikouki.agent.macbook-metrics`, its Telegraf config and logs) belongs to
