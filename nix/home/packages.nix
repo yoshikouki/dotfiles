@@ -16,6 +16,7 @@ in
     gh ghq jq tree coreutils
     direnv bat eza fd fzf ripgrep zoxide
     delta difftastic lazygit neovim tree-sitter tmux yazi
+    turso-cli
     mise
     curl
   ];
