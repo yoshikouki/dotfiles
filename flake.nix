@@ -8,7 +8,7 @@
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
     home-manager.url = "github:nix-community/home-manager/release-26.05";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
-    lix.url = "git+https://git.lix.systems/lix-project/lix?ref=2.96.0&shallow=1";
+    lix.url = "git+https://git.lix.systems/lix-project/lix?ref=refs/tags/2.96.0&shallow=1";
     lix.inputs.nixpkgs.follows = "nixpkgs";
   };
 

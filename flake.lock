@@ -65,14 +65,14 @@
       "locked": {
         "lastModified": 1791902941,
         "narHash": "sha256-KKYenrZApSilj02krgybcdIu3S37bMrn00POKKpFc2Q=",
-        "ref": "2.96.0",
+        "ref": "refs/tags/2.96.0",
         "rev": "f67b34faf17756bac7b30d7946f70d9bea92ae2d",
         "shallow": true,
         "type": "git",
         "url": "https://git.lix.systems/lix-project/lix"
       },
       "original": {
-        "ref": "2.96.0",
+        "ref": "refs/tags/2.96.0",
         "shallow": true,
         "type": "git",
         "url": "https://git.lix.systems/lix-project/lix"
