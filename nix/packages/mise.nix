@@ -5,10 +5,10 @@ let
 in
 stdenvNoCC.mkDerivation rec {
   pname = "mise";
-  version = "2026.10.22";
+  version = "2026.12.0";
   src = fetchurl {
     url = "https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-${platform}.tar.xz";
-    sha256 = if darwin then "d274eea4e08892137fd8e14c25593461ca2c89d7036fcafa0b2536ffb9902e1a" else "6dc2bd8b0518905d4b993d8f04cf4835412aac076bb34089d42fc3d4bfe5a28c";
+    sha256 = if darwin then "7abd617b4e830d9d00fe431cc4268909c1894cc76ec554e503d72d561cc504dd" else "88b2ffcfb51343fbdcb9e5fc66f7493d1f7975d0da6f62bf53a213dfc88cbc1b";
   };
   dontBuild = true;
   installPhase = ''

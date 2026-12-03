@@ -1,12 +1,12 @@
 { lib, stdenvNoCC, fetchFromGitHub, python3, makeWrapper }:
 stdenvNoCC.mkDerivation {
   pname = "xcode-build-server";
-  version = "1.3.0";
+  version = "1.3.0-unstable-2026-11-28";
   src = fetchFromGitHub {
     owner = "SolaWing";
     repo = "xcode-build-server";
-    rev = "438d0ae21778af955d7025d2013ebd419d161427";
-    hash = "sha256-i8J/YvQK+u/H06t6u1JVWbAnQKVmh2j0oUIjxVBXcSM=";
+    rev = "f37cdbe3cf462dee88fba3465049daa1a568c34c";
+    hash = "sha256-JRgU4syY4e1H1hN5Aak/GoVTnBKMnXPbR8MO35qO7e4=";
   };
   nativeBuildInputs = [ makeWrapper ];
   dontBuild = true;
