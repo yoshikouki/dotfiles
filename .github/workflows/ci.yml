@@ -2,6 +2,8 @@ name: Scripts Test
 
 on:
   push:
+  # Started by update-flake-lock.yml, whose pushes do not trigger push events.
+  workflow_dispatch:
 
 jobs:
   linux-config:
