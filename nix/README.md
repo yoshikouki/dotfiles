@@ -35,8 +35,9 @@ activation; reconnecting a keyboard may require reapplying the configuration.
 
 Update locked dependencies deliberately with `nix flake update "path:$PWD"`,
 then build and apply again. Every Monday, `.github/workflows/update-flake-lock.yml`
-opens or refreshes a pull request with the same update. CI does not build it;
-build and apply it on the Mac, and dry-run raspi, before merging. Pinned
+opens or refreshes a pull request with the same update. CI does not run on it
+and does not build it. Build and apply it on the Mac, dry-run raspi, then merge
+it as an administrator bypassing the required check. Pinned
 releases in `packages/` are not part of it and need manual updates. `system.stateVersion` is a compatibility setting,
 not the package release version; leave it at its initial value.
 
