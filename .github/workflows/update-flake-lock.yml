@@ -16,8 +16,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       # Use Lix, as on the Mac, so the lock file is resolved the same way.
-      - run: |
-          curl -sSf -L https://install.lix.systems/lix | sh -s -- install --no-confirm
+      # Authenticate GitHub API calls; anonymous ones hit the rate limit.
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          curl -sSf -L https://install.lix.systems/lix | sh -s -- install --no-confirm \
+            --extra-conf "access-tokens = github.com=$GITHUB_TOKEN"
           echo /nix/var/nix/profiles/default/bin >> "$GITHUB_PATH"
       - uses: DeterminateSystems/update-flake-lock@v29
         with:
