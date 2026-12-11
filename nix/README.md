@@ -176,10 +176,11 @@ Home Manager sets `SSL_CERT_FILE` to the Nix bundle so OpenSSL clients such as
 mise Python have current replacement trust paths when old roots are removed.
 Open a fresh terminal after activation to load this environment setting.
 
-The mise lock records the Node.js 24.22.1 LTS and Go 1.27.3 security updates;
+The mise lock records the Node.js 26.15.0 LTS and Go 1.27.3 security updates;
 existing processes must restart and existing Go programs must be rebuilt.
-The Node request stays on the 24 series so a new LTS major does not invalidate
-the shared lockfile during a fresh install.
+The Node request names the current LTS major so a newer major does not
+invalidate the shared lockfile during a fresh install; move it to the next
+major when that major becomes LTS.
 
 The installer-managed Nix/Lix executable (`nix.enable = false`) and application
 bundles have dependencies and update paths separate from the system generation.
@@ -240,7 +241,7 @@ connections use that generation. Do not start the fallback service alongside
 the socket.
 
 The mise configuration selects Bun
-1.4, with 1.4.4 locked for macOS and Linux; restart Bun services after updating.
+1.4, with 1.4.5 locked for macOS and Linux; restart Bun services after updating.
 
 Verify both Nix and `/usr/bin/curl` with all test chains listed at
 <https://emudhra.we-have-a-problem.com/> and a normal HTTPS site. Expect a
