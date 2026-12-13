@@ -3,6 +3,24 @@
 # Keep git worktrees out of the ghq root, for people and agents alike.
 # A worktree made by hand belongs in ~/.worktrees/<host>/<owner>/<repo>/<branch>.
 
+# Copies of this wrapper already passed through, so two copies on PATH (the
+# checkout and the installed one) do not hand the command to each other forever.
+DOTFILES_GIT_WRAPPERS="$0${DOTFILES_GIT_WRAPPERS:+:$DOTFILES_GIT_WRAPPERS}"
+export DOTFILES_GIT_WRAPPERS
+
+is_wrapper() {
+    old_ifs=$IFS
+    IFS=:
+    for wrapper in $DOTFILES_GIT_WRAPPERS; do
+        if [ "$1" -ef "$wrapper" ]; then
+            IFS=$old_ifs
+            return 0
+        fi
+    done
+    IFS=$old_ifs
+    return 1
+}
+
 find_real_git() {
     old_ifs=$IFS
     IFS=:
@@ -10,7 +28,7 @@ find_real_git() {
         [ -n "$directory" ] || directory=.
         candidate=$directory/git
 
-        if [ -x "$candidate" ] && ! [ "$candidate" -ef "$0" ]; then
+        if [ -x "$candidate" ] && ! is_wrapper "$candidate"; then
             IFS=$old_ifs
             printf '%s\n' "$candidate"
             return 0

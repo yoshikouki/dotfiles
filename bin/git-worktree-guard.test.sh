@@ -49,6 +49,12 @@ refused git -C "$project" worktree move "$outside" "$HOME/src/moved" >/dev/null
 git -C "$project" worktree move "$outside" "$HOME/.worktrees/moved"
 git -C "$project" worktree remove "$HOME/.worktrees/moved"
 
+# A second copy on PATH, like the checkout before the installed one, still
+# reaches the real git.
+mkdir -p "$test_dir/installed"
+cp "$repo_dir/local-bin/git" "$test_dir/installed/git"
+[[ "$(PATH="$repo_dir/local-bin:$test_dir/installed:$PATH" timeout 10 git -C "$project" rev-parse --abbrev-ref HEAD)" == main ]]
+
 # Other commands pass through unchanged.
 [[ "$(git -C "$project" rev-parse --abbrev-ref HEAD)" == main ]]
 git -C "$project" worktree list >/dev/null
