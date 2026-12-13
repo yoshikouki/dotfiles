@@ -1,0 +1,129 @@
+#!/bin/sh
+
+# Keep git worktrees out of the ghq root, for people and agents alike.
+# A worktree made by hand belongs in ~/.worktrees/<host>/<owner>/<repo>/<branch>.
+
+find_real_git() {
+    old_ifs=$IFS
+    IFS=:
+    for directory in $PATH; do
+        [ -n "$directory" ] || directory=.
+        candidate=$directory/git
+
+        if [ -x "$candidate" ] && ! [ "$candidate" -ef "$0" ]; then
+            IFS=$old_ifs
+            printf '%s\n' "$candidate"
+            return 0
+        fi
+    done
+    IFS=$old_ifs
+
+    printf '%s\n' "git: git executable not found" >&2
+    return 127
+}
+
+# Print an absolute path with symlinks resolved, also for a path not created yet.
+resolve_path() {
+    case "$1" in
+        /*) path=$1 ;;
+        *) path=$2/$1 ;;
+    esac
+    rest=
+    while ! [ -d "$path" ]; do
+        rest=/${path##*/}$rest
+        path=${path%/*}
+        [ -n "$path" ] || path=/
+    done
+    printf '%s%s\n' "$(cd "$path" && pwd -P)" "$rest"
+}
+
+# Read a git command line. Set base to the directory git runs in, and set
+# target and branch when the command creates a worktree with `add` or `move`.
+read_command() {
+    base=$PWD
+    while [ $# -gt 0 ]; do
+        case "$1" in
+            -C)
+                case "$2" in
+                    /*) base=$2 ;;
+                    *) base=$base/$2 ;;
+                esac
+                shift 2
+                ;;
+            -c | --git-dir | --work-tree | --namespace) shift 2 ;;
+            -*) shift ;;
+            *) break ;;
+        esac
+    done
+
+    [ "${1:-}" = worktree ] || return 1
+    case "${2:-}" in
+        add) wanted=1 ;;
+        move) wanted=2 ;;
+        *) return 1 ;;
+    esac
+    shift 2
+
+    position=0
+    options=true
+    while [ $# -gt 0 ]; do
+        if $options; then
+            case "$1" in
+                --) options=false; shift; continue ;;
+                -b | -B) branch=$2; shift 2; continue ;;
+                --reason) shift 2; continue ;;
+                -*) shift; continue ;;
+            esac
+        fi
+        position=$((position + 1))
+        if [ "$position" -eq "$wanted" ]; then
+            target=$1
+        elif [ "$position" -eq 2 ] && [ -z "${branch:-}" ]; then
+            branch=$1
+        fi
+        shift
+    done
+    [ -n "${target:-}" ]
+}
+
+inside_ghq_root() {
+    roots=$("$real_git" config --get-all ghq.root 2>/dev/null) || roots="~/ghq"
+    resolved=$(resolve_path "$target" "$base")
+    printf '%s\n' "$roots" | {
+        while IFS= read -r root; do
+            case "$root" in
+                "~") root=$HOME ;;
+                "~/"*) root=$HOME/${root#"~/"} ;;
+            esac
+            [ -d "$root" ] || continue
+            root=$(cd "$root" && pwd -P)
+            case "$resolved/" in
+                "$root"/*) exit 0 ;;
+            esac
+        done
+        exit 1
+    }
+}
+
+suggested_path() {
+    url=$("$real_git" -C "$base" remote get-url origin 2>/dev/null) || url=
+    url=${url%.git}
+    url=${url#*://}
+    url=${url#*@}
+    url=$(printf '%s\n' "$url" | tr : /)
+    [ -n "$url" ] || url="<host>/<owner>/<repo>"
+    printf '%s\n' "~/.worktrees/$url/${branch:-${target##*/}}"
+}
+
+real_git=$(find_real_git) || exit $?
+
+if read_command "$@" && inside_ghq_root; then
+    cat >&2 <<EOF
+git: refusing to create a worktree inside the ghq root: $target
+Create it outside the ghq root, in ~/.worktrees/<host>/<owner>/<repo>/<branch>:
+  $(suggested_path)
+EOF
+    exit 128
+fi
+
+exec "$real_git" "$@"

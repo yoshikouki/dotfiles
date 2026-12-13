@@ -9,6 +9,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Check Linux shell syntax
-        run: for f in bin/install.linux.sh bin/link.linux.sh bin/link.linux.test.sh; do bash -n "$f"; done
+        run: for f in bin/install.linux.sh bin/link.linux.sh bin/link.linux.test.sh bin/git-worktree-guard.test.sh; do bash -n "$f"; done
+      - name: Check helper syntax
+        run: sh -n local-bin/git
       - name: Verify configuration restore
         run: bash bin/link.linux.test.sh
+      - name: Verify the git worktree guard
+        run: bash bin/git-worktree-guard.test.sh
