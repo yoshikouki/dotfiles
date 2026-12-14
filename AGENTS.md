@@ -26,8 +26,7 @@
 There are two automated tests. `bin/link.linux.test.sh` verifies the Linux symlink restore in a temporary home directory. `bin/git-worktree-guard.test.sh` verifies that `local-bin/git` refuses `git worktree add` and `move` into the ghq root and passes every other command to the real git. CI has two test workflows. `.github/workflows/ci.yml` runs `linux-config` on every push: `bash -n` on each Linux script, then both tests on Ubuntu. `.github/workflows/macos.yml` runs `build` (`make install`, `make macos`, `make applications`) on macOS only for pushes to `main` that touch the files listed in its `paths`, because `bin/install.mac.sh` clones `main` and macOS runner minutes are expensive; add a file to that list when the macOS install starts reading it, and use `workflow_dispatch` on `main` to run it by hand. Keep both jobs green. Everything else is validated by running the relevant install script on a clean VM or container.
 
 ## Commit & Pull Request Guidelines
-- Commit messages generally follow Conventional Commits: `type(scope): summary` (e.g., `feat(zsh): ...`, `fix(nvim): ...`).
-- Keep summaries short; Japanese summaries are acceptable if consistent with nearby history.
+- Use Conventional Commits. Japanese summaries are fine where consistent with local history.
 - PRs should include a brief summary, target OS, and the commands you ran (e.g., `bin/install.mac.sh`). Note any changes that affect symlinks or modify system defaults.
 
 ## Configuration & Safety Notes
