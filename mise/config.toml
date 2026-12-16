@@ -20,6 +20,8 @@ rust = "1"
 "npm:@steipete/summarize" = "0.25.3"
 "npm:@playwright/cli" = "0.1.22"
 "npm:@karakeep/cli" = "0.34.0"
+# Browser debugging for agents through the chrome-devtools CLI instead of an MCP server per session.
+"npm:chrome-devtools-mcp" = "1.16.0"
 # Keep the existing ACP adapter contract until its consumers migrate together.
 "npm:@agentclientprotocol/codex-acp" = "1.13.0"
 sops = "3.13.3"
