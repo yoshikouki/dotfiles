@@ -135,11 +135,22 @@ its configured ghq location.
 
 Install the recorded runtimes and service CLIs with `mise install --locked`.
 Google Workspace CLI (`gws`), summarize, Playwright CLI (`playwright-cli`),
-Karakeep CLI (`karakeep`) and the Codex ACP adapter (`codex-acp`) use mise's
+Karakeep CLI (`karakeep`), Chrome DevTools CLI (`chrome-devtools`) and the Codex ACP adapter (`codex-acp`) use mise's
 npm backend with explicit versions (`mise/config.toml`) because the pinned
 Nixpkgs release does not package them. Their transitive npm dependencies are resolved by npm;
 the mise lockfile does not pin that dependency graph. These tools require no
 Homebrew installation. Authentication remains machine-local.
+
+Agents debug pages with the `chrome-devtools` CLI rather than the MCP server of
+the same package, which every agent session would start again. On the Mac,
+`home/macos.nix` writes `~/.config/cd4a/config.json`, so that the CLI's daemon
+and the Chrome it launched exit after 10 idle minutes, and links the package's
+`chrome-devtools-cli` skill into the skill directories of Codex, Claude Code and
+Antigravity. The links follow mise's `latest` install, so the skill matches the
+installed CLI. After changing the pinned version, run `mise install --locked`
+and check that `~/.claude/skills/chrome-devtools-cli/SKILL.md` still opens: the
+path inside a mise install depends on the mise release that created it.
+
 The existing `local-bin/gh` wrapper selects GitHub credentials by repository;
 its default personal-account configuration directory is `~/.config/gh-yoshikouki`.
 

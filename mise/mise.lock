@@ -75,6 +75,10 @@ backend = "npm:@playwright/cli"
 version = "0.25.3"
 backend = "npm:@steipete/summarize"
 
+[[tools."npm:chrome-devtools-mcp"]]
+version = "1.16.0"
+backend = "npm:chrome-devtools-mcp"
+
 [[tools.python]]
 version = "3.15.1"
 backend = "core:python"
