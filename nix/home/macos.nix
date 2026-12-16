@@ -18,7 +18,11 @@ in
 
   # Agents debug pages through the chrome-devtools CLI. Its daemon and Chrome otherwise run until stopped,
   # and it must launch its own Chrome instead of attaching to the one in daily use.
-  xdg.configFile."cd4a/config.json".text = builtins.toJSON { autoConnect = false; idleTimeout = "10m"; };
+  # A file an agent or the package wrote there is replaced.
+  xdg.configFile."cd4a/config.json" = {
+    text = builtins.toJSON { autoConnect = false; idleTimeout = "10m"; };
+    force = true;
+  };
 
   # Codex, Claude Code and Antigravity. A link made by hand or by a plugin is replaced.
   home.file = lib.genAttrs [
