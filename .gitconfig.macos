@@ -1,3 +1,3 @@
 # macOS-specific git configuration
-[credential]
-	helper = osxkeychain
+# osxkeychain は Nix の git が system gitconfig で設定済み。ここで足すと
+# github.com 用に gh へ絞った helper の後ろに再び付き、push のたびに Keychain へ書き込もうとする。
